@@ -44,7 +44,7 @@ $(document).ready(function () {
                     : '';
 
                 const listingBox = $(`
-                                        <div class="listing-box">
+                                        <div class="listing-box" data-id="${listing.id}">
                                             <div class="imgbox">
                                                 ${imageUrl ? `<img src="${imageUrl}" alt="${listing.make} ${listing.model}">` : '<p>No image available</p>'}
                                             </div>
@@ -64,4 +64,9 @@ $(document).ready(function () {
             $('#listings-container').html('<p>Error loading listings.</p>');
         });
 
+    $('#listings-container').on('click', '.listing-box', function () {
+        const id = $(this).data('id');
+
+        window.location.href = `listing_detail.html?id=${id}`;
+    });
 });
