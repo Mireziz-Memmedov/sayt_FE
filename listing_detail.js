@@ -31,11 +31,9 @@ $(document).ready(function () {
             ${data.images && data.images.length > 1 ? '<span class="next">&#10095;</span>' : ''}
 
         </div>
-
-        <h2>${data.make} ${data.model}</h2>
-        <p>Price: ${data.price} AZN</p>
-        <p>Year: ${data.year}</p>
-        <p>Engine: ${data.engine} L</p>
+        
+        <h2>Price: ${data.price} AZN</h2>
+        <h2>${data.make} ${data.model}, ${data.year}, ${data.engine} L</h2>
         <p>Mileage: ${data.mileage} km</p>
         <p>Time: ${data.time}</p>
         <p>Location: ${data.location}</p>
