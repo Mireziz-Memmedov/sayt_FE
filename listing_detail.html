@@ -4,20 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" defer></script>
     <script src="listing_detail.js" defer></script>
     <script src="https://kit.fontawesome.com/51d2f8b0de.js" crossorigin="anonymous"></script>
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="style.css">
     <title>Listing Detail</title>
 </head>
 
-<body>
-    <header>
+<body id="body_listing_detail">
+    <header id="listings-header">
+        <div class="container">
+            <div class="menu d-flex justify-content-between align-items-center">
+                <a class="box" href="index.html" aria-label="AutoMarket home">
+                    <div class="icon"><i class="fa-solid fa-car" aria-hidden="true"></i></div>
+                    <h2>AutoMarket</h2>
+                </a>
+                <nav aria-label="Main navigation">
+                    <a href="index.html">Home</a>
+                    <a href="listings.html" aria-current="page">Browse cars</a>
+                    <a href="dashboard.html">Dashboard</a>
+                </nav>
+                <div class="minimenu">
+                    <button class="btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <div class="dropdown" id="mobile-navigation">
+                        <div class="option">
+                            <a href="index.html">Home</a>
+                            <a href="listings.html" aria-current="page">Browse cars</a>
+                            <a href="dashboard.html">Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </header>
 
     <main>
@@ -25,7 +48,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
-                        <div id="listing_detail_container">
+                        <div id="listing_detail_container" aria-live="polite" aria-busy="true">
                             <!-- Bura JS kodu ilə yüklənəcək -->
                         </div>
                     </div>
@@ -38,3 +61,4 @@
 
     </footer>
 </body>
+

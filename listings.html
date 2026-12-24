@@ -4,12 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" defer></script>
     <script src="listings.js" defer></script>
     <script src="https://kit.fontawesome.com/51d2f8b0de.js" crossorigin="anonymous"></script>
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="style.css">
@@ -29,24 +27,20 @@
                             </div>
                             <h2>AutoMarket</h2>
                         </div>
-                        <nav>
-                            <a href="#numune1">NUMUNE</a>
-                            <a href="#numune2">NUMUNE</a>
-                            <a href="#numune3">NUMUNE</a>
-                            <a href="#numune4">NUMUNE</a>
-                            <a href="#numune5">NUMUNE</a>
+                        <nav aria-label="Main navigation">
+                            <a href="index.html">Home</a>
+                            <a href="listings.html" aria-current="page">Browse cars</a>
+                            <a href="dashboard.html">Dashboard</a>
                         </nav>
                         <div class="minimenu">
-                            <div class="btn">
-                                <h5>MENU</h5>
-                            </div>
-                            <div class="dropdown">
+                            <button class="btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation">
+                                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                            </button>
+                            <div class="dropdown" id="mobile-navigation">
                                 <div class="option">
-                                    <a href="#numune1">NUMUNE</a>
-                                    <a href="#numune2">NUMUNE</a>
-                                    <a href="#numune3">NUMUNE</a>
-                                    <a href="#numune4">NUMUNE</a>
-                                    <a href="#numune5">NUMUNE</a>
+                                    <a href="index.html">Home</a>
+                                    <a href="listings.html" aria-current="page">Browse cars</a>
+                                    <a href="dashboard.html">Dashboard</a>
                                 </div>
                             </div>
                         </div>
@@ -59,9 +53,13 @@
     <main>
         <section id="listings-section">
             <div class="container">
+                <div class="listings-intro">
+                    <h1>Find your next car</h1>
+                    <p>Explore cars from sellers across Azerbaijan. Open a listing to see all the details and photos.</p>
+                </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <div id="listings-container">
+                        <div id="listings-container" aria-live="polite" aria-busy="true">
                             <!-- Bura JS kodu ilə yüklənəcək -->
                         </div>
                     </div>
@@ -76,3 +74,4 @@
 </body>
 
 </html>
+

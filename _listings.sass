@@ -1,105 +1,270 @@
 #body_listings
-    font-family: 'Montserrat', sans-serif
-
-#listings-section
-    padding: 110px 0
-
-    #listings-container
-        display: flex
-        flex-wrap: wrap
-        justify-content: center
-        gap: 20px
-
-        .listing-box *
-            cursor: pointer
-
-        .listing-box
-            width: 250px
-            background-color: #444444
-            border-radius: 10px
-            overflow: hidden
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2)
-            transition: transform 0.3s ease, box-shadow 0.3s ease
-            &:hover
-                transform: translateY(-5px)
-                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3)
-
-            .imgbox
-                width: 100%
-                height: 150px
-                overflow: hidden
-                img
-                    width: 100%
-                    height: 100%
-                    object-fit: cover
-
-            .textbox
-                padding: 3px
-                p
-                    color: #F5C542
-                    margin: 2px 0
+    min-height: 100vh
+    background: var(--color-ink)
 
 #listings-header
-    background: rgba(0, 0, 0, 0.75)
-    backdrop-filter: blur(10px)
-    padding: 25px 0
     position: fixed
-    top: 0
-    right: 0
-    left: 0
-    z-index: 1
+    inset: 0 0 auto
+    z-index: 20
+    padding: 0.8rem 0
+    border-bottom: 1px solid var(--color-border)
+    background: rgba(16, 18, 22, 0.92)
+    backdrop-filter: blur(14px)
+    -webkit-backdrop-filter: blur(14px)
+
+    .menu
+        min-height: 52px
+        gap: 1.5rem
+
     .box
         display: flex
         align-items: center
+        flex: 0 0 auto
+        color: inherit
+        text-decoration: none
+
         .icon
-            color: #F5C542
-            font-size: 40px
-            margin-right: 10px
+            display: grid
+            width: 42px
+            height: 42px
+            place-items: center
+            margin-right: 0.65rem
+            border: 1px solid rgba(245, 197, 66, 0.24)
+            border-radius: 13px
+            color: var(--color-accent)
+            background: rgba(245, 197, 66, 0.1)
+            font-size: 1.2rem
+
         h2
-            color: #F5C542
-            margin-left: 10px
-            font-weight: 700
+            margin: 0
+            color: var(--color-text)
+            font-size: 1.15rem
+            font-weight: 750
+            letter-spacing: -0.035em
+
     nav
+        display: flex
+        align-items: center
+        justify-content: flex-end
+        gap: clamp(1rem, 2.5vw, 2rem)
+
         a
-            color: #d1cfcf
-            margin-left: 30px
-            font-size: 16px
+            color: var(--color-muted)
+            font-size: 0.92rem
+            font-weight: 600
+            text-decoration: none
+            transition: color 150ms ease
+
             &:hover
-                color: #c0a916
-                cursor: pointer
+                color: var(--color-accent)
+
     .minimenu
         position: relative
         display: none
-        background-color: #080808
-        border: 4px solid #767373
-        border-radius: 10%
-        h5
-            color: #ffff
-        .dropdown
-            display: none
-            position: absolute
-            background-color: #212529
-            min-width: 80px
-            box-shadow: 0 2px 6px #7c7c7c
-            top: 100%
-            left: 0
-            z-index: 100
-            .option
-                display: flex
-                flex-direction: column
-                a
-                    color: #ffffff
-                    border: 1px solid #8c8c8c
-                    margin: 2px
-                    &:hover
-                        background-color: #40454a
-                        cursor: pointer
-                        color: #c0a916
 
-@media ( max-width: 992px )
+        .btn
+            display: grid
+            width: 48px
+            height: 48px
+            place-items: center
+            padding: 0
+            border: 1px solid var(--color-border)
+            border-radius: 13px
+            color: var(--color-text)
+            background: var(--color-surface-raised)
+
+            i
+                color: var(--color-accent)
+
+        .dropdown
+            position: absolute
+            top: calc(100% + 0.65rem)
+            right: 0
+            left: auto
+            min-width: 190px
+            padding: 0.4rem
+            border: 1px solid var(--color-border)
+            border-radius: 14px
+            background: var(--color-surface)
+            box-shadow: var(--shadow-card)
+
+            .option
+                display: grid
+                gap: 0.15rem
+
+                a
+                    display: flex
+                    min-height: 44px
+                    align-items: center
+                    padding: 0.65rem 0.8rem
+                    border-radius: 9px
+                    color: var(--color-text)
+                    text-decoration: none
+
+                    &:hover,
+                    &:focus-visible
+                        color: var(--color-accent)
+                        background: var(--color-surface-raised)
+
+#listings-section
+    padding: 7.5rem 0 4rem
+
+    .listings-intro
+        margin-bottom: clamp(1.5rem, 4vw, 2.5rem)
+
+        h1
+            margin: 0
+            color: var(--color-text)
+            font-size: clamp(2rem, 4vw, 3rem)
+            font-weight: 750
+            letter-spacing: -0.055em
+            line-height: 1.1
+
+        p
+            max-width: 42rem
+            margin: 0.65rem 0 0
+            color: var(--color-muted)
+            font-size: clamp(0.95rem, 1.5vw, 1.05rem)
+
+    #listings-container
+        display: grid
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))
+        align-items: stretch
+        gap: clamp(1rem, 2vw, 1.5rem)
+
+        .listing-state
+            grid-column: 1 / -1
+            margin: 0
+            padding: 2rem 1.25rem
+            border: 1px solid var(--color-border)
+            border-radius: var(--radius-card)
+            color: var(--color-muted)
+            background: var(--color-surface)
+            text-align: center
+
+        .listing-box
+            display: flex
+            min-width: 0
+            flex-direction: column
+            overflow: hidden
+            border: 1px solid var(--color-border)
+            border-radius: 18px
+            color: inherit
+            background: var(--color-surface)
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16)
+            text-decoration: none
+            transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease
+
+            &:hover
+                transform: translateY(-3px)
+                border-color: rgba(245, 197, 66, 0.42)
+                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.26)
+
+            &:focus-visible
+                outline: 3px solid rgba(245, 197, 66, 0.72)
+                outline-offset: 3px
+
+        .imgbox
+            position: relative
+            overflow: hidden
+            aspect-ratio: 4 / 3
+            background: #111419
+
+            img
+                display: block
+                width: 100%
+                height: 100%
+                object-fit: cover
+                transition: transform 220ms ease
+
+            .listing-box:hover & img
+                transform: scale(1.025)
+
+            .image-placeholder
+                display: grid
+                width: 100%
+                height: 100%
+                place-items: center
+                padding: 1rem
+                color: #8c949e
+                font-size: 0.9rem
+
+        .textbox
+            display: grid
+            flex: 1
+            gap: 0.65rem
+            padding: 1rem 1.05rem 1.15rem
+
+        .listing-card-heading
+            display: flex
+            align-items: flex-start
+            justify-content: space-between
+            gap: 0.75rem
+
+        .listing-card-title
+            min-width: 0
+            margin: 0
+            color: var(--color-text)
+            font-size: 1.05rem
+            font-weight: 700
+            letter-spacing: -0.025em
+            line-height: 1.35
+
+        .listing-price
+            flex: 0 0 auto
+            color: var(--color-accent)
+            font-size: 1rem
+            font-weight: 750
+            white-space: nowrap
+
+        .listing-specs
+            display: flex
+            flex-wrap: wrap
+            gap: 0.4rem
+
+            span
+                padding: 0.25rem 0.55rem
+                border: 1px solid var(--color-border)
+                border-radius: 999px
+                color: #c5cbd2
+                background: var(--color-surface-raised)
+                font-size: 0.75rem
+                line-height: 1.4
+
+        .listing-location
+            margin: auto 0 0
+            padding-top: 0.25rem
+            color: var(--color-muted)
+            font-size: 0.83rem
+
+        .listing-time
+            margin: 0
+            color: #7f8791
+            font-size: 0.75rem
+
+@media (max-width: 992px)
     #listings-header
-        .minimenu
-            display: block
         nav
             display: none
+
+        .minimenu
+            display: block
+
+@media (max-width: 600px)
+    #listings-section
+        padding-top: 6.25rem
+
+        #listings-container
+            grid-template-columns: minmax(0, 1fr)
+
+            .listing-box
+                border-radius: 16px
+
+            .imgbox
+                aspect-ratio: 16 / 10
+
+@media (prefers-reduced-motion: reduce)
+    #listings-section #listings-container .listing-box,
+    #listings-section #listings-container .imgbox img
+        transition: none
 

@@ -1,63 +1,198 @@
+#body_listing_detail
+    min-height: 100vh
+    background: var(--color-ink)
+
 #listing_detail_section
-    padding: 30px 0
+    padding: 7.5rem 0 4rem
 
     #listing_detail_container
         display: flex
         justify-content: center
 
+        .detail-state
+            width: min(100%, 760px)
+            margin: 0 auto
+            padding: 2rem 1.25rem
+            border: 1px solid var(--color-border)
+            border-radius: var(--radius-card)
+            color: var(--color-muted)
+            background: var(--color-surface)
+            text-align: center
+
         .listing-detail
             width: 100%
-            max-width: 1000px
-            background: #17171c
-            padding: 30px
-            border-radius: 14px
-            border: 1px solid rgba(255,255,255,.08)
+            max-width: 1200px
+            overflow: hidden
+            border: 1px solid var(--color-border)
+            border-radius: var(--radius-card)
+            background: var(--color-surface)
+            box-shadow: var(--shadow-card)
+
+        .listing-layout
+            display: grid
+            grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr)
+            align-items: start
+
+        .images
+            position: relative
+            min-width: 0
+            overflow: hidden
+            aspect-ratio: 16 / 11
+            background: #101216
+
+            .main-image
+                display: block
+                width: 100%
+                height: 100%
+                object-fit: contain
+                background: #101216
+
+            .image-placeholder
+                display: grid
+                width: 100%
+                height: 100%
+                min-height: 260px
+                place-items: center
+                color: var(--color-muted)
+                background: #101216
+
+            .gallery-control
+                position: absolute
+                top: 50%
+                display: grid
+                width: 48px
+                height: 48px
+                place-items: center
+                transform: translateY(-50%)
+                border: 1px solid rgba(255, 255, 255, 0.18)
+                border-radius: 50%
+                color: #fff
+                background: rgba(9, 11, 14, 0.72)
+                font-size: 1.15rem
+                cursor: pointer
+                transition: background-color 150ms ease, border-color 150ms ease
+
+                &:hover
+                    border-color: rgba(245, 197, 66, 0.6)
+                    background: rgba(9, 11, 14, 0.92)
+
+            .prev
+                left: 1rem
+
+            .next
+                right: 1rem
+
+            .image-counter
+                position: absolute
+                right: 0.8rem
+                bottom: 0.8rem
+                padding: 0.35rem 0.65rem
+                border: 1px solid rgba(255, 255, 255, 0.16)
+                border-radius: 999px
+                color: #fff
+                background: rgba(9, 11, 14, 0.72)
+                font-size: 0.8rem
+
+        .listing-content
+            min-width: 0
+            padding: clamp(1.25rem, 3vw, 2.25rem)
+
+        .listing-price
+            display: block
+            margin-bottom: 0.55rem
+            color: var(--color-accent)
+            font-size: clamp(1.5rem, 3vw, 2rem)
+            font-weight: 800
+            letter-spacing: -0.04em
+
+        .listing-title
+            margin: 0
+            color: var(--color-text)
+            font-size: clamp(1.45rem, 2.7vw, 2rem)
+            font-weight: 750
+            letter-spacing: -0.045em
+            line-height: 1.15
+            overflow-wrap: anywhere
+
+        .listing-location
+            margin: 0.8rem 0 1.35rem
+            color: var(--color-muted)
+            font-size: 0.95rem
+
+        .listing-specs
+            display: grid
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+            gap: 0.65rem
+            margin: 0
+
+            .listing-spec
+                min-width: 0
+                padding: 0.75rem
+                border: 1px solid var(--color-border)
+                border-radius: 12px
+                background: var(--color-surface-raised)
+
+            dt
+                margin-bottom: 0.2rem
+                color: #8f98a3
+                font-size: 0.72rem
+                font-weight: 600
+
+            dd
+                margin: 0
+                color: var(--color-text)
+                font-size: 0.9rem
+                font-weight: 650
+                overflow-wrap: anywhere
+
+        .listing-description
+            margin-top: 1.5rem
+            padding-top: 1.2rem
+            border-top: 1px solid var(--color-border)
 
             h2
-                color: #ffcc00
-                font-size: 34px
+                margin: 0 0 0.5rem
+                color: var(--color-text)
+                font-size: 1rem
+                font-weight: 700
 
             p
-                color: #bdbdbd
-                margin-top: 12px
-                font-size: 20px
+                margin: 0
+                color: #c2c7ce
+                font-size: 0.95rem
+                line-height: 1.65
+                white-space: pre-wrap
+                overflow-wrap: anywhere
 
-            .images
-                position: relative
-                width: 100%
-                border-radius: 12px
-                overflow: hidden
-                margin-bottom: 20px
+@media (max-width: 800px)
+    #listing_detail_section
+        padding-top: 6.25rem
 
-                .main-image
-                    width: 100%
-                    height: 100%
-                    object-fit: contain
-                    display: block
+        #listing_detail_container .listing-layout
+            grid-template-columns: minmax(0, 1fr)
 
-                .prev,
-                .next
-                    position: absolute
-                    top: 50%
-                    transform: translateY(-50%)
-                    width: 45px
-                    height: 45px
-                    border-radius: 50%
-                    background: rgba(0,0,0,.55)
-                    color: #fff
-                    display: flex
-                    justify-content: center
-                    align-items: center
-                    cursor: pointer
-                    font-size: 24px
-                    user-select: none
-                    transition: .3s
+        #listing_detail_container .images
+            aspect-ratio: 4 / 3
 
-                    &:hover
-                        background: rgba(0,0,0,.8)
+        #listing_detail_container .listing-content
+            padding: 1.25rem
 
-                .prev
-                    left: 15px
+@media (max-width: 420px)
+    #listing_detail_section #listing_detail_container
+        .listing-detail
+            border-radius: 16px
 
-                .next
-                    right: 15px
+        .images .gallery-control
+            width: 44px
+            height: 44px
+
+        .listing-specs
+            gap: 0.5rem
+
+            .listing-spec
+                padding: 0.65rem
+
+@media (prefers-reduced-motion: reduce)
+    #listing_detail_section #listing_detail_container .gallery-control
+        transition: none
+
