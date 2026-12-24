@@ -57,6 +57,26 @@
                     <h1>Find your next car</h1>
                     <p>Explore cars from sellers across Azerbaijan. Open a listing to see all the details and photos.</p>
                 </div>
+                <form id="listing-filters" class="listing-filters" role="search">
+                    <label class="filter-search">
+                        <span>Search cars</span>
+                        <input type="search" name="search" placeholder="Make, model or location" autocomplete="off">
+                    </label>
+                    <label>
+                        <span>Make</span>
+                        <input type="search" name="make" placeholder="Any make" autocomplete="off">
+                    </label>
+                    <label>
+                        <span>Year from</span>
+                        <input type="number" name="year_min" min="1900" max="2100" inputmode="numeric" placeholder="Any">
+                    </label>
+                    <label>
+                        <span>Price to (AZN)</span>
+                        <input type="number" name="price_max" min="0" step="100" inputmode="decimal" placeholder="Any">
+                    </label>
+                    <button type="submit">Search</button>
+                    <button type="reset" class="filter-reset">Clear</button>
+                </form>
                 <div class="row">
                     <div class="col-md-12">
                         <div id="listings-container" aria-live="polite" aria-busy="true">
@@ -64,6 +84,11 @@
                         </div>
                     </div>
                 </div>
+                <nav id="listing-pagination" class="listing-pagination" aria-label="Listing pages" hidden>
+                    <button type="button" data-page="previous" disabled>Previous</button>
+                    <span aria-live="polite"></span>
+                    <button type="button" data-page="next" disabled>Next</button>
+                </nav>
             </div>
         </section>
     </main>
