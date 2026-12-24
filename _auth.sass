@@ -1,0 +1,373 @@
+#start,
+#body,
+#verify_body
+    min-height: 100vh
+    min-height: 100svh
+    font-family: inherit
+    background-color: var(--color-ink)
+    background-repeat: no-repeat
+    background-position: center
+    background-size: cover
+    background-attachment: scroll
+
+#start
+    background-image: linear-gradient(120deg, rgba(12, 14, 17, 0.91), rgba(12, 14, 17, 0.69)), url("Assets/arxa_fon_welcome.png")
+
+#body
+    background-image: linear-gradient(120deg, rgba(12, 14, 17, 0.87), rgba(12, 14, 17, 0.72)), url("Assets/signup.jpg")
+
+#verify_body
+    background-image: linear-gradient(120deg, rgba(12, 14, 17, 0.9), rgba(12, 14, 17, 0.67)), url("Assets/verify.png")
+
+#start #welcome
+    min-height: 100vh
+    min-height: 100svh
+    display: grid
+    align-items: center
+    padding-block: clamp(2rem, 7vh, 5.5rem)
+
+#start #welcome .container
+    width: 100%
+
+#start #welcome .row
+    align-items: center
+    row-gap: clamp(2rem, 5vw, 4rem)
+
+#welcome .box
+    max-width: 620px
+    margin: 0 auto
+
+#welcome .box h1
+    margin: 0
+    font-size: clamp(2.7rem, 6vw, 5rem)
+    line-height: 1.02
+    letter-spacing: -0.055em
+    font-weight: 750
+
+#welcome .box .yellow
+    color: var(--color-accent)
+    margin-bottom: 1.25rem
+
+#welcome .box h2
+    margin: 0.35rem 0
+    color: #c2c7ce
+    font-size: clamp(1rem, 1.7vw, 1.25rem)
+    line-height: 1.5
+
+#welcome .box2
+    width: min(100%, 440px)
+    max-width: 440px
+    max-height: none
+    min-height: 0
+    padding: clamp(1.5rem, 4vw, 2.5rem)
+    border: 1px solid var(--color-border)
+    border-radius: var(--radius-card)
+    background: rgba(24, 27, 32, 0.9)
+    box-shadow: var(--shadow-card)
+    backdrop-filter: blur(10px)
+    -webkit-backdrop-filter: blur(10px)
+
+#welcome .box2 .icon i
+    color: var(--color-accent)
+    font-size: 2.5rem
+
+#welcome .box2 .textbox h1
+    margin: 1.25rem 0 0.35rem
+    color: var(--color-text)
+    font-size: clamp(1.45rem, 4vw, 1.8rem)
+    letter-spacing: -0.035em
+
+#welcome .box2 .textbox h2
+    color: var(--color-muted)
+    font-size: 0.95rem
+
+#welcome .box2 .minibox
+    margin: 1.35rem 0 0
+
+#welcome .box2 .minibox .btn
+    min-height: 68px
+    margin: 0.65rem 0
+    padding: 0.7rem 0.85rem
+    border: 1px solid var(--color-border)
+    border-radius: var(--radius-control)
+    background: var(--color-surface-raised)
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease
+
+#welcome .box2 .minibox .btn:hover
+    border-color: rgba(245, 197, 66, 0.62)
+    background: #282d34
+    transform: translateY(-1px)
+
+#welcome .box2 .minibox .btn:first-child
+    color: #15130c
+    border-color: var(--color-accent)
+    background: var(--color-accent)
+
+#welcome .box2 .minibox .btn:first-child:hover
+    background: var(--color-accent-strong)
+
+#welcome .box2 .minibox .btn ul,
+#welcome .box2 .minibox .btn li
+    margin: 0
+    padding: 0
+
+#welcome .box2 .minibox .btn ul li
+    align-items: center
+    gap: 0.8rem
+
+#welcome .box2 .minibox .btn ul li .icon
+    flex: 0 0 2.5rem
+    margin: 0
+
+#welcome .box2 .minibox .btn ul li .icon i
+    color: var(--color-accent)
+    font-size: 1.25rem
+
+#welcome .box2 .minibox .btn:first-child ul li .icon i
+    color: #15130c
+
+#welcome .box2 .minibox .btn ul li .text h1
+    margin: 0
+    color: var(--color-text)
+    font-size: 1rem
+    line-height: 1.3
+
+#welcome .box2 .minibox .btn ul li .text h2
+    margin: 0.2rem 0 0
+    color: var(--color-muted)
+    font-size: 0.82rem
+
+#welcome .box2 .minibox .btn:first-child ul li .text h1,
+#welcome .box2 .minibox .btn:first-child ul li .text h2
+    color: #15130c
+
+#welcome .box2 .minibox .divider
+    margin: 1rem 0
+
+#welcome .box2 .minibox .divider span
+    color: var(--color-muted)
+    font-size: 0.75rem
+    letter-spacing: 0.12em
+
+#body #login,
+#body #signup
+    padding-block: clamp(1.25rem, 6vh, 4rem)
+
+#body #login .box,
+#body #signup .box
+    width: min(100%, 440px)
+    min-width: 0
+    max-width: 440px
+    padding: clamp(1.25rem, 5vw, 2rem)
+    border: 1px solid var(--color-border)
+    border-radius: var(--radius-card)
+    background: rgba(24, 27, 32, 0.92)
+    box-shadow: var(--shadow-card)
+    backdrop-filter: blur(10px)
+    -webkit-backdrop-filter: blur(10px)
+
+#body #login .box .left,
+#body #signup .box .left
+    padding: 0
+    margin-bottom: 0.5rem
+
+#body #login .box .left .home,
+#body #signup .box .left .home
+    width: 44px
+    height: 44px
+    border-radius: 12px
+    border-color: var(--color-border)
+    background: var(--color-surface-raised)
+    box-shadow: none
+
+#body #login .box .icon,
+#body #signup .box .icon
+    width: 72px
+    height: 72px
+    border: 1px solid rgba(245, 197, 66, 0.24)
+    background: rgba(245, 197, 66, 0.1)
+
+#body #login .box .icon i,
+#body #signup .box .icon i
+    color: var(--color-accent)
+    font-size: 1.8rem
+
+#body #login .box > h1,
+#body #signup .box > h1
+    margin: 1rem 0 1.25rem
+    color: var(--color-text)
+    font-size: clamp(1.35rem, 4vw, 1.65rem)
+    font-weight: 700
+    letter-spacing: -0.035em
+
+#body #login .box .add,
+#body #signup .box .add
+    width: 100%
+
+#body #login .box .add input,
+#body #signup .box .add input
+    width: 100%
+    min-height: 50px
+    margin: 0 0 0.85rem
+    padding: 0.75rem 1rem
+    border: 1px solid var(--color-border)
+    border-radius: var(--radius-control)
+    color: var(--color-text)
+    background: var(--color-ink)
+    font-size: 1rem
+
+#body #login .box .add input::placeholder,
+#body #signup .box .add input::placeholder
+    color: #8e96a1
+
+#body #login .box .password-box,
+#body #signup .box .password-box
+    width: 100%
+
+#body #login .box .password-box input,
+#body #signup .box .password-box input
+    padding-right: 3.25rem
+
+#body #login .box .password-toggle,
+#body #signup .box .password-toggle
+    position: absolute
+    top: 50%
+    right: 1rem
+    display: grid
+    width: 2.75rem
+    height: 2.75rem
+    place-items: center
+    transform: translateY(-50%)
+    color: var(--color-muted)
+    cursor: pointer
+
+#body #login .box .logbox,
+#body #signup .box .logbox
+    width: 100%
+
+#body #login .box .logbox .btn,
+#body #signup .box .logbox .btn
+    width: 100%
+    max-width: none
+    min-height: 50px
+    margin: 0.45rem 0 0.75rem
+    padding: 0.7rem 1rem
+    border: 0
+    border-radius: var(--radius-control)
+    color: #15130c
+    background: var(--color-accent)
+    transition: background-color 160ms ease, transform 160ms ease
+
+#body #login .box .logbox .btn:hover,
+#body #signup .box .logbox .btn:hover
+    background: var(--color-accent-strong)
+    transform: translateY(-1px)
+
+#body #login .box .logbox .btn h3,
+#body #signup .box .logbox .btn h3
+    margin: 0
+    color: inherit
+    font-size: 1rem
+    font-weight: 700
+
+#body #login .box .minibox,
+#body #signup .box .minibox
+    flex-wrap: wrap
+    gap: 0.35rem
+    color: var(--color-muted)
+    font-size: 0.9rem
+
+#body #login .box .minibox p,
+#body #signup .box .minibox p
+    margin: 0
+    color: inherit
+
+#body #login .box .minibox a,
+#body #signup .box .minibox a
+    color: var(--color-accent)
+    text-decoration: none
+
+#body #login .box .minibox a:hover,
+#body #signup .box .minibox a:hover
+    text-decoration: underline
+
+#verify_body #verify
+    min-height: 100vh
+    min-height: 100svh
+    padding-block: 1.5rem
+
+#verify_body #verify .box
+    width: min(100%, 460px)
+    margin-inline: auto
+    padding: clamp(1.25rem, 5vw, 2rem)
+    border: 1px solid var(--color-border)
+    border-radius: var(--radius-card)
+    background: rgba(24, 27, 32, 0.92)
+    box-shadow: var(--shadow-card)
+    backdrop-filter: blur(10px)
+    -webkit-backdrop-filter: blur(10px)
+
+#verify_body #verify .back-btn a
+    display: grid
+    width: 44px
+    height: 44px
+    place-items: center
+    border: 1px solid var(--color-border)
+    border-radius: var(--radius-control)
+    background: var(--color-surface-raised)
+
+#verify_body #verify .back-btn a i,
+#verify_body #verify .box .add .icon i
+    color: var(--color-accent)
+
+#verify_body #verify .add h1
+    color: var(--color-text)
+    font-size: clamp(1.35rem, 4vw, 1.65rem)
+    font-weight: 700
+
+#verify_body #verify .add p,
+#verify_body #verify .minibox p
+    color: var(--color-muted)
+    font-size: 0.95rem
+
+#verify_body #verify .otp
+    justify-content: center
+    gap: clamp(0.4rem, 2vw, 0.65rem)
+    width: 100%
+
+#verify_body #verify .otp input
+    flex: 0 1 48px
+    width: clamp(36px, 12vw, 48px)
+    height: clamp(46px, 14vw, 54px)
+    border: 1px solid var(--color-border)
+    border-radius: var(--radius-control)
+    color: var(--color-text)
+    background: var(--color-ink)
+    font-size: 1.15rem
+    backdrop-filter: none
+    -webkit-backdrop-filter: none
+    box-shadow: none
+
+#verify_body #verify .minibox
+    flex-wrap: wrap
+    gap: 0.35rem
+
+#verify_body #verify .box .minibox a
+    color: var(--color-accent)
+
+@media (max-width: 767px)
+    #start #welcome
+        padding-block: 2rem
+
+    #welcome .box
+        text-align: center
+
+    #welcome .box2
+        margin-inline: auto
+
+@media (max-width: 380px)
+    #body #login .box,
+    #body #signup .box,
+    #verify_body #verify .box
+        padding: 1.1rem
+

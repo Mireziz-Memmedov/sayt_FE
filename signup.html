@@ -4,12 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" defer></script>
     <script src="signup.js" defer></script>
     <script src="https://kit.fontawesome.com/51d2f8b0de.js" crossorigin="anonymous"></script>
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons/css/flag-icons.min.css">
     <link rel="stylesheet" href="reset.css">
@@ -41,8 +39,8 @@
                                 <input type="text" id="username" placeholder="Username" data-key="username">
                                 <div class="password-box" style="position: relative;">
                                     <input type="password" id="password" placeholder="Password" data-key="password">
-                                    <i class="fa-solid fa-eye-slash" id="toggle-password"
-                                        style="color:#cdcaca; position: absolute; right: 30px; top: 50%; transform: translateY(-50%); cursor: pointer;"></i>
+                                    <i class="fa-solid fa-eye-slash password-toggle" id="toggle-password"
+                                        role="button" tabindex="0" aria-label="Show password"></i>
                                 </div>
                                 <input type="email" id="email" name="email" placeholder="Email" data-key="email"
                                     required>
@@ -72,3 +70,4 @@
 </body>
 
 </html>
+

@@ -1,0 +1,11 @@
+{
+  "name": "sayt-frontend",
+  "private": true,
+  "scripts": {
+    "build:css": "sass style.sass style.css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.89.2"
+  }
+}
+

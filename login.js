@@ -15,9 +15,18 @@ $(document).ready(function () {
         if (pass.attr('type') === 'password') {
             pass.attr('type', 'text');
             icon.removeClass('fa-eye-slash').addClass('fa-eye');
+            icon.attr('aria-label', 'Hide password');
         } else {
             pass.attr('type', 'password');
             icon.removeClass('fa-eye').addClass('fa-eye-slash');
+            icon.attr('aria-label', 'Show password');
+        }
+    });
+
+    $('#toggle-password').on('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            $(this).trigger('click');
         }
     });
 
@@ -74,3 +83,4 @@ $(document).ready(function () {
         }
     });
 });
+
